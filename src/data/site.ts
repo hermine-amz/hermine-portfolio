@@ -16,8 +16,9 @@ export const PROFILE = {
   timezone: "Africa/Porto-Novo",
   goal: "me spécialiser en sécurité de l'IA",
   responseTime: "24 h",
+  githubUser: "hermine-amz",
   links: {
-    github: "https://github.com/[ton-pseudo]",
+    github: "https://github.com/hermine-amz",
     linkedin: "https://www.linkedin.com/in/[ton-profil]",
     nfcrafter: "https://nfcrafter.com",
   },
