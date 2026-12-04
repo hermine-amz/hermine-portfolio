@@ -29,8 +29,8 @@ export default function Header() {
   const open = openOn === pathname;
 
   return (
-    <header className="relative z-40">
-      <div className="flex items-center justify-between gap-3 rounded-full bg-white py-1.5 pl-[18px] pr-1.5 sm:py-2.5 sm:pl-6 sm:pr-3">
+    <header className="sticky top-3 z-40 sm:top-5">
+      <div className="flex items-center justify-between gap-3 rounded-full bg-white shadow-[0_8px_30px_rgba(42,27,36,0.08)] py-1.5 pl-[18px] pr-1.5 sm:py-2.5 sm:pl-6 sm:pr-3">
         <Logo />
         <nav
           aria-label="Navigation principale"
