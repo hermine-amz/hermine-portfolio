@@ -35,11 +35,12 @@ export function CotonouTime() {
 export function RotatingWord() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
+  // Le mot change même si les animations sont réduites : il s'échange alors
+  // sans glisser.
   useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setI((v) => (v + 1) % ROTATING_WORDS.length), 2200);
+    const id = setInterval(() => setI((v) => (v + 1) % ROTATING_WORDS.length), 1500);
     return () => clearInterval(id);
-  }, [reduce]);
+  }, []);
   return (
     <span className="relative inline-flex h-[1.4em] overflow-hidden align-bottom">
       <AnimatePresence mode="wait" initial={false}>
@@ -48,7 +49,7 @@ export function RotatingWord() {
           initial={{ y: "100%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+          transition={reduce ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }}
           className="border-b-2 border-prune text-prune"
         >
           {ROTATING_WORDS[i]}

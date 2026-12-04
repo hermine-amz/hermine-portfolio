@@ -63,16 +63,26 @@ export default function Header() {
             Me contacter
           </Link>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpenOn(open ? null : pathname)}
-          aria-expanded={open}
-          aria-controls="menu-mobile"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-lilac text-prune md:hidden"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href="/bureau"
+            title="Mode iPhone : le portfolio façon téléphone"
+            className="flex h-11 items-center gap-1.5 rounded-full bg-lilac px-3.5 text-sm font-semibold text-prune"
+          >
+            <Smartphone size={18} aria-hidden="true" />
+            Mode iPhone
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpenOn(open ? null : pathname)}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-lilac text-prune"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -94,12 +104,6 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/bureau"
-            className="mt-1 flex items-center gap-2 rounded-2xl bg-lilac px-4 py-3 text-base font-semibold text-prune"
-          >
-            <Smartphone size={18} aria-hidden="true" /> Mode iPhone
-          </Link>
         </nav>
       )}
     </header>
