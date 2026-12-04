@@ -34,7 +34,7 @@ export function CotonouTime() {
 /** "Je cherche constamment à …" avec le mot qui change. */
 // Le plus long mot réserve la place : la phrase ne bouge pas quand le mot change.
 const LONGEST = ROTATING_WORDS.reduce((a, b) => (b.length > a.length ? b : a), "");
-const WORD_CLS = "col-start-1 row-start-1 font-bold text-prune underline decoration-2 underline-offset-[5px]";
+const WORD_CLS = "col-start-1 row-start-1 font-bold text-prune";
 
 export function RotatingWord() {
   const [i, setI] = useState(0);
@@ -43,16 +43,16 @@ export function RotatingWord() {
     return () => clearInterval(id);
   }, []);
   return (
-    // Les deux mots partagent la même case de grille : l'ancien descend et
-    // sort pendant que le nouveau arrive d'en haut, en même temps.
-    <span className="inline-grid overflow-hidden pb-[7px] align-baseline">
+    // Les deux mots partagent la même case de grille : le nouveau monte depuis
+    // le bas pendant que l'ancien sort par le haut, en même temps.
+    <span className="inline-grid overflow-hidden align-baseline">
       <span aria-hidden="true" className={`${WORD_CLS} invisible`}>{LONGEST}</span>
       <AnimatePresence initial={false}>
         <motion.strong
           key={ROTATING_WORDS[i]}
-          initial={{ y: "-110%", opacity: 0 }}
+          initial={{ y: "110%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: "110%", opacity: 0 }}
+          exit={{ y: "-110%", opacity: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className={WORD_CLS}
         >
