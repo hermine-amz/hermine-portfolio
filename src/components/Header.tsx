@@ -30,7 +30,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-3 z-40 sm:top-5">
-      <div className="flex items-center justify-between gap-3 rounded-full bg-white shadow-[0_8px_30px_rgba(42,27,36,0.08)] py-1.5 pl-[18px] pr-1.5 sm:py-2.5 sm:pl-6 sm:pr-3">
+      <div className="flex items-center justify-between gap-3 rounded-full border border-white/70 bg-white/55 shadow-[0_8px_30px_rgba(42,27,36,0.08)] backdrop-blur-xl backdrop-saturate-150 py-1.5 pl-[18px] pr-1.5 sm:py-2.5 sm:pl-6 sm:pr-3">
         <Logo />
         <nav
           aria-label="Navigation principale"
@@ -79,7 +79,7 @@ export default function Header() {
         <nav
           id="menu-mobile"
           aria-label="Navigation mobile"
-          className="absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col gap-1 rounded-3xl bg-white p-3 shadow-[0_20px_50px_rgba(42,27,36,0.15)] md:hidden"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] flex flex-col gap-1 rounded-3xl border border-white/70 bg-white/70 p-3 backdrop-blur-xl backdrop-saturate-150 shadow-[0_20px_50px_rgba(42,27,36,0.15)] md:hidden"
         >
           {[
             ...NAV,

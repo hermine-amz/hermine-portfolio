@@ -10,7 +10,7 @@
   --color-lilac: #f4eaf3;
   --color-line: #e8dce6;
   --color-rose: #ddbfd8;
-  --color-cloud: #f7f4f7;
+  --color-cloud: #f1ebf0;
 
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
@@ -28,6 +28,18 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Relief des cartes blanches du site : fine bordure et ombre douce pour
+   qu'elles se détachent du fond. En couche "components" pour que les
+   ombres au survol (utilitaires) restent prioritaires. */
+@layer components {
+  #contenu .bg-white[class*="rounded-"] {
+    box-shadow:
+      0 0 0 1px rgba(42, 27, 36, 0.05),
+      0 1px 2px rgba(42, 27, 36, 0.04),
+      0 10px 28px -6px rgba(42, 27, 36, 0.1);
+  }
 }
 
 ::selection {
