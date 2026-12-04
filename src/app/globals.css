@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-prune: #9a4f8c;
+  --color-prune-dark: #7a3a6f;
+  --color-prune-deep: #6e2f63;
+  --color-ink: #2a1b24;
+  --color-muted: #6b5560;
+  --color-soft: #7a6a72;
+  --color-lilac: #f4eaf3;
+  --color-line: #e8dce6;
+  --color-rose: #ddbfd8;
+  --color-cloud: #f7f4f7;
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 28px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-rose);
+  color: var(--color-ink);
+}
+
+a {
+  transition: color 0.15s ease;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-prune);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Intro multilingue ---------- */
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-prune);
+  transition:
+    transform 0.7s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+}
+html[data-intro] .intro {
+  display: flex;
+}
+html[data-intro] body {
+  overflow: hidden;
+}
+.intro-leaving {
+  transform: translateY(-100%);
+  border-radius: 0 0 50% 50% / 0 0 120px 120px;
+}
+.intro-word {
+  /* Playfair d'abord ; Noto Serif pour ǎ et ɖ ; polices système pour l'arabe, le hindi, le japonais et le chinois. */
+  font-family: var(--font-playfair), var(--font-noto-serif), "Noto Sans Arabic", "Segoe UI", "Noto Sans Devanagari", "Nirmala UI",
+    "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
